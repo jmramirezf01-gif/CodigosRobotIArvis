@@ -4,8 +4,8 @@ void configurarHardware() {
   stepperY.setMaxSpeed(VEL_MAX);   stepperY.setAcceleration(ACEL);
   
   // Z más lento para ganar torque en el tornillo y calentar menos el driver
-  stepperZ.setMaxSpeed(400);       
-  stepperZ.setAcceleration(200); 
+  stepperZ.setMaxSpeed(900);       
+  stepperZ.setAcceleration(450); 
 
   pinMode(limitPinX, INPUT);
   pinMode(limitPinY, INPUT);
@@ -17,7 +17,7 @@ void ejecutarHoming() {
 
   // PASO 1: EJE Z (SUBIR)
   Serial.println("1. Calibrando Z...");
-  stepperZ.moveTo(-9000); // Sube buscando el botón // -10000
+  stepperZ.moveTo(-28000); // Sube buscando el botón // -10000 ----> -9000 * 32 = 288000
   while (digitalRead(limitPinZ) == HIGH) { 
     stepperZ.run();
   }
@@ -31,7 +31,7 @@ void ejecutarHoming() {
 
   // PASO 2: EJE X
   Serial.println("2. Calibrando X...");
-  stepperX1.moveTo(15000); stepperX2.moveTo(15000);
+  stepperX1.moveTo(480000); stepperX2.moveTo(480000); // 15000 * 32 = 480000
   while (digitalRead(limitPinX) == HIGH) {
     stepperX1.run(); stepperX2.run();
   }
@@ -41,7 +41,7 @@ void ejecutarHoming() {
 
   // PASO 3: EJE Y
   Serial.println("3. Calibrando Y...");
-  stepperY.moveTo(15000);
+  stepperY.moveTo(480000);
   while (digitalRead(limitPinY) == HIGH) {
     stepperY.run();
   }

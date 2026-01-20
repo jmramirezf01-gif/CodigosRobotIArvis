@@ -24,7 +24,7 @@ void loop() {
   teclearPIN(1, 2, 3, 0); 
   
   // Espera 10 segundos antes de repetir para que no se sobrecalienten los drivers
-  Serial.println("Esperando 5 segundos...");
-  delay(5000);
-  teclearPIN(2, 7, 0, 5);
+  Serial.println("Esperando 10 segundos...");
+  delay(10000);
+  //teclearPIN(2, 7, 0, 5);
 }

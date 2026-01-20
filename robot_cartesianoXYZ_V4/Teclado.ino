@@ -2,7 +2,7 @@ void teclearPIN(int n1, int n2, int n3, int n4) {
   int pin[] = {n1, n2, n3, n4};
   
   for(int i = 0; i < 4; i++) {
-    // Si el número es 0, podrías saltarlo o procesarlo según tu lógica
+    
     Serial.print("Paso "); Serial.print(i+1);
     Serial.print(": Yendo a numero "); Serial.println(pin[i]);
     
@@ -39,7 +39,7 @@ void irANumero(int numero) {
   // 1 vuelta = 8mm = 6400 pasos.
   // 1mm = 800 pasos.
   // Si la distancia entre teclas es de 15mm: 15 * 800 = 12000 pasos.
-  long OFFSET = 2000; 
+  long OFFSET = 9000; // 2000 * 32 = 64000 
   
   long targetX = 0;
   long targetY = 0;

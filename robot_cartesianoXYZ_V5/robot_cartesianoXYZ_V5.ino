@@ -10,10 +10,6 @@ AccelStepper stepperX2(motorInterfaceType, stepX2, dirX2);
 AccelStepper stepperY(motorInterfaceType, stepY, dirY);
 AccelStepper stepperZ(motorInterfaceType, stepZ, dirZ); // Nuevo motor
 
-int ledR = 2;
-int ledA = 3;
-int ledAm = 4;
-int ledV = 5; 
 
 void setup() {
   Serial.begin(9600);

@@ -17,7 +17,7 @@ void teclearPIN(int n1, int n2, int n3, int n4) {
     // 3. REGRESO A REFERENCIA (Tecla 1)
     Serial.println("Regresando a posicion de referencia (Tecla 1)...");
     irANumero(1); 
-    delay(500); // Pausa opcional en el centro
+    delay(500); // Pausa 
   }
 }
 
@@ -28,7 +28,7 @@ void presionarTecla() {
   delay(300); 
 
   Serial.println("Z: Subiendo...");
-  stepperZ.moveTo(Z_SEGURIDAD); // Sube a altura de vuelo
+  stepperZ.moveTo(Z_SEGURIDAD); // Sube 
   esperarMotores();
 }
 
@@ -61,7 +61,9 @@ void irANumero(int numero) {
     case 9: targetX = OFFSET*1.1;     targetY = OFFSET*1.5;    break;
     
     // Fila 4
-    case 0: targetX = OFFSET*1.5;       targetY = OFFSET*1.5;  break;
+    case 0: targetX = OFFSET*1.5;     targetY = OFFSET*1.5;    break;
+
+    case 10: targetX = OFFSET*3;      targetY = OFFSET;    break;
   }
   
   stepperX1.moveTo(DIST_SEGURIDAD + targetX);

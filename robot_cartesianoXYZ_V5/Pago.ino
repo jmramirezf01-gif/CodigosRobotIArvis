@@ -8,8 +8,8 @@ void ejecutarPagoNFC() {
   digitalWrite(ledAm, HIGH);
   digitalWrite(ledV, LOW);
 
-  // Suponiendo que el lector está en la posición que antes era la tecla 5
-  irANumero(4);
+  // 
+  irANumero(10);
   delay(200);
 
   // 2. Acercar tarjeta al lector (Bajar Z)
@@ -24,7 +24,7 @@ void ejecutarPagoNFC() {
   digitalWrite(ledV, LOW);
 
   
-  // Ajustar según altura del terminal
+  // Ajustar según altura de la terminal
   stepperZ.moveTo(Z_CONTACTO);
   delay(200);
   esperarMotores();
